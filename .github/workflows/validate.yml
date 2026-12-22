@@ -1,0 +1,27 @@
+name: Validar Terraform
+
+on:
+  pull_request:
+    paths: ["**.tf"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Formato
+        run: terraform fmt -check -recursive
+      - name: Validar módulo
+        working-directory: modules/aks
+        run: |
+          terraform init -backend=false
+          terraform validate
+      - name: Validar ejemplo
+        working-directory: examples/basico
+        run: |
+          terraform init -backend=false
+          terraform validate
