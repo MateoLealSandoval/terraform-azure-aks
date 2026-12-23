@@ -2,7 +2,6 @@ name: Validar Terraform
 
 on:
   pull_request:
-    paths: ["**.tf"]
 
 permissions:
   contents: read
